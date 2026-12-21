@@ -1,0 +1,22 @@
+# Dependabot reads this file only from .github/dependabot.yml; it is not a
+# workflow and must not live under .github/workflows/.
+#
+# GitHub Actions is the only ecosystem tracked. The Swift package under macos/
+# declares no dependencies, and the PowerShell scripts install their toolchain
+# at provision time (winget/npm/rustup) rather than from a manifest.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # "/" means .github/workflows for this ecosystem.
+    directory: /
+    schedule:
+      interval: weekly
+    # Let a new release age a week before proposing it, so a compromised or
+    # yanked action version has time to be caught upstream first.
+    cooldown:
+      default-days: 7
+    # One PR for all action bumps instead of one per action.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
