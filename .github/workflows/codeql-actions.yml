@@ -35,7 +35,7 @@ jobs:
         # Pinned to a commit SHA per GitHub's supply-chain guidance for
         # third-party actions. The CodeQL actions below intentionally stay on
         # the @v4 major tag, as GitHub recommends for codeql-action.
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No step pushes, so don't persist the token for later steps.
           persist-credentials: false
